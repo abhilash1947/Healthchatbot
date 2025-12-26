@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Admin{% endblock %}
+
+{% block content %}
+    <h1>Admin - Interaction History</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>User ID</th>
+                <th>User Input</th>
+                <th>AI Response</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for interaction in interactions %}
+            <tr>
+                <td>{{ interaction.id }}</td>
+                <td>{{ interaction.user_id }}</td>
+                <td>{{ interaction.user_input }}</td>
+                <td>{{ interaction.ai_response }}</td>
+                <td>{{ interaction.timestamp }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('main.index') }}">Back to Chat</a>
+{% endblock %}

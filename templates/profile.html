@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}User Profile{% endblock %}
+
+{% block container_class %}container profile-page{% endblock %}
+
+{% block content %}
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <a href="{{ url_for('main.index') }}">Home</a> <span class="separator">/</span> <span class="current">Profile</span>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-header-enhanced">
+            <div class="profile-avatar">
+                {{ current_user.username[0] | upper }}
+            </div>
+            <div class="profile-info">
+                <h1>{{ current_user.username }}</h1>
+                <div class="profile-meta">
+                    <span class="status-badge active">Active</span>
+                    <span class="email-text">{{ current_user.username }}</span> <!-- Assuming username is email based on earlier context -->
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-grid">
+            <!-- Password Section -->
+            <div class="settings-section">
+                <h3><i class='bx bx-lock-alt'></i> Security</h3>
+                <form method="POST" action="{{ url_for('main.profile') }}">
+                    <div class="form-group">
+                        <label>Current Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" name="current_password" id="currentPassword" placeholder="Enter current password" required>
+                            <i class='bx bx-show toggle-password' onclick="togglePassword('currentPassword', this)"></i>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" name="new_password" id="newPassword" placeholder="Enter new password" required>
+                            <i class='bx bx-show toggle-password' onclick="togglePassword('newPassword', this)"></i>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Update Password</button>
+                </form>
+            </div>
+
+            <!-- 2FA Section (Visual Only) -->
+            <div class="settings-section">
+                <h3><i class='bx bx-shield-quarter'></i> Account Protection</h3>
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <h4>Two-Factor Authentication</h4>
+                        <p>Add an extra layer of security to your account.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div class="toggle-card">
+                    <div class="toggle-info">
+                        <h4>Email Notifications</h4>
+                        <p>Receive updates about your health queries.</p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="history-card">
+        <div class="history-header-enhanced">
+            <div class="header-left">
+                <h3>Chat History</h3>
+                <span class="badge">{{ interactions.total }} Records</span>
+            </div>
+            <div class="header-right">
+                <div class="search-box">
+                    <i class='bx bx-search'></i>
+                    <input type="text" id="historySearch" placeholder="Search history..." onkeyup="filterHistory()">
+                </div>
+                <button onclick="emailHistory()" class="btn-secondary" style="cursor: pointer;"><i class='bx bx-envelope'></i> Email to Me</button>
+                <a href="{{ url_for('api.export') }}" class="btn-secondary"><i class='bx bx-download'></i> Export</a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Question</th>
+                        <th>Response Preview</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for interaction in interactions.items %}
+                    <tr>
+                        <td class="timestamp">{{ interaction.timestamp.strftime('%Y-%m-%d') }}<br><span class="time">{{ interaction.timestamp.strftime('%H:%M') }}</span></td>
+                        <td class="question-cell">{{ interaction.user_input }}</td>
+                        <td class="response-cell" title="{{ interaction.ai_response }}">{{ interaction.ai_response[:60] }}...</td>
+                        <td class="actions-cell">
+                            <form action="{{ url_for('main.delete_interaction', id=interaction.id) }}" method="POST" onsubmit="return confirm('Are you sure?');" style="display:inline;">
+                                <button type="submit" class="btn-icon delete" title="Delete"><i class='bx bx-trash'></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <i class='bx bx-message-square-dots'></i>
+                            <p>No chat history found. Start a new conversation!</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if interactions.pages > 1 %}
+        <div class="pagination">
+            {% if interactions.has_prev %}
+                <a href="{{ url_for('main.profile', page=interactions.prev_num) }}" class="page-link">&laquo; Prev</a>
+            {% else %}
+                <span class="page-link disabled">&laquo; Prev</span>
+            {% endif %}
+
+            <span class="current-page">Page {{ interactions.page }} of {{ interactions.pages }}</span>
+
+            {% if interactions.has_next %}
+                <a href="{{ url_for('main.profile', page=interactions.next_num) }}" class="page-link">Next &raquo;</a>
+            {% else %}
+                <span class="page-link disabled">Next &raquo;</span>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="profile-footer">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Support</a>
+        <span>&copy; 2025 Public Health Bot</span>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function togglePassword(inputId, icon) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace('bx-show', 'bx-hide');
+        } else {
+            input.type = "password";
+            icon.classList.replace('bx-hide', 'bx-show');
+        }
+    }
+
+    function filterHistory() {
+        const input = document.getElementById('historySearch');
+        const filter = input.value.toLowerCase();
+        const table = document.getElementById('historyTable');
+        const tr = table.getElementsByTagName('tr');
+
+        for (let i = 1; i < tr.length; i++) {
+            const tdQuestion = tr[i].getElementsByClassName('question-cell')[0];
+            const tdResponse = tr[i].getElementsByClassName('response-cell')[0];
+            
+            if (tdQuestion || tdResponse) {
+                const txtValueQ = tdQuestion.textContent || tdQuestion.innerText;
+                const txtValueR = tdResponse.textContent || tdResponse.innerText;
+                
+                if (txtValueQ.toLowerCase().indexOf(filter) > -1 || txtValueR.toLowerCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+    }
+
+    function emailHistory() {
+        if(!confirm('Send your full chat history to your email address?')) return;
+
+        fetch('/api/email_history', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+            } else {
+                alert('Error: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while sending the email.');
+        });
+    }
+</script>
+{% endblock %}
+

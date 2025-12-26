@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.o
+*.pyd
+*.egg-info/
+.Python
+build/
+dist/
+
+# Virtual environment
+venv/
+.venv/
+env/
+.env/
+
+# IDE files
+.idea/  # PyCharm
+.vscode/ # VS Code
+
+# My specific ignore files
+*.db
+*.sqlite
+*.sqlite3
+instance/ # For Flask instance folder which often contains db.sqlite3
+
+# Environment variables
+.env

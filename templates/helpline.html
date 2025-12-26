@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Public Health Helplines{% endblock %}
+
+{% block container_class %}container helpline-page{% endblock %}
+
+{% block content %}
+    <div class="helpline-header">
+        <a href="{{ url_for('main.index') }}" class="back-link"><i class='bx bx-arrow-back'></i> Back to Chat</a>
+        <h1>Critical Helplines & Resources</h1>
+        <p>Confidential support for your health and safety. If you are in immediate danger, call emergency services.</p>
+        
+        <div class="helpline-search-container">
+            <i class='bx bx-search'></i>
+            <input type="text" id="helplineSearch" placeholder="Search for 'Poison', 'Anxiety', 'Child'..." onkeyup="filterHelplines()">
+        </div>
+    </div>
+
+    <div id="helplineList">
+        <!-- 1. Emergency Services -->
+        <h2 class="section-title">🚨 Emergency Services</h2>
+        <div class="helpline-grid">
+            <div class="helpline-card emergency-card" data-keywords="emergency 112 police ambulance fire">
+                <div class="card-icon"><i class='bx bxs-ambulance'></i></div>
+                <div class="card-content">
+                    <h3>National Emergency</h3>
+                    <p>Immediate threat to life, property, or safety across India.</p>
+                    <a href="tel:112" class="call-btn emergency-btn">Call 112</a>
+                </div>
+            </div>
+            
+            <div class="helpline-card emergency-card" data-keywords="poison control aiims chemical ingestion">
+                <div class="card-icon"><i class='bx bxs-skull'></i></div>
+                <div class="card-content">
+                    <h3>Poison Control</h3>
+                    <p>Expert help for poisoning emergencies (AIIMS Delhi).</p>
+                    <a href="tel:1800116117" class="call-btn emergency-btn">Call 1800-116-117</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Mental Health & Crisis Support -->
+        <h2 class="section-title">Mental Health & Crisis Support</h2>
+        <div class="helpline-grid">
+            <div class="helpline-card" data-keywords="suicide depression tele manas mental health crisis">
+                <div class="card-icon"><i class='bx bx-brain'></i></div>
+                <div class="card-content">
+                    <h3>Tele MANAS</h3>
+                    <p>24/7 National Mental Health Helpline (Government of India).</p>
+                    <a href="tel:14416" class="call-btn">Call 14416</a>
+                </div>
+            </div>
+
+            <div class="helpline-card" data-keywords="icall psychosocial support tiss lgbtq">
+                <div class="card-icon"><i class='bx bx-hand-heart'></i></div> <!-- Changed icon to match hand-holding-heart somewhat -->
+                <div class="card-content">
+                    <h3>iCALL (LGBTQ+)</h3>
+                    <p>Psychosocial support for the LGBTQ+ community and youth.</p>
+                    <a href="tel:+919152987821" class="call-btn">Call 91529-87821</a>
+                </div>
+            </div>
+
+            <div class="helpline-card" data-keywords="rehabilitation kiran mental health">
+                <div class="card-icon"><i class='bx bx-sun'></i></div>
+                <div class="card-content">
+                    <h3>KIRAN Helpline</h3>
+                    <p>Mental Health Rehabilitation Support.</p>
+                    <a href="tel:18005990019" class="call-btn">Call 1800-599-0019</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Domestic & Social Safety -->
+        <h2 class="section-title">Domestic & Social Safety</h2>
+        <div class="helpline-grid">
+            <div class="helpline-card" data-keywords="domestic violence women abuse safety 181">
+                <div class="card-icon"><i class='bx bx-home-heart'></i></div>
+                <div class="card-content">
+                    <h3>Women Helpline</h3>
+                    <p>24/7 confidential support for domestic violence victims.</p>
+                    <a href="tel:181" class="call-btn">Call 181</a>
+                </div>
+            </div>
+
+            <div class="helpline-card" data-keywords="elderly senior aging abuse care 14567">
+                <div class="card-icon"><i class='bx bx-user-voice'></i></div>
+                <div class="card-content">
+                    <h3>Elderline</h3>
+                    <p>National helpline for senior citizens in distress or needing help.</p>
+                    <a href="tel:14567" class="call-btn">Call 14567</a>
+                </div>
+            </div>
+            
+            <div class="helpline-card" data-keywords="child children abuse safety 1098">
+                <div class="card-icon"><i class='bx bx-child'></i></div>
+                <div class="card-content">
+                    <h3>Childline</h3>
+                    <p>24/7 Emergency service for children.</p>
+                    <a href="tel:1098" class="call-btn">Call 1098</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="privacy-note">
+        <i class='bx bx-lock-alt'></i> 
+        <p><strong>Privacy Notice:</strong> Calls to these numbers are confidential. This app does not record or track your calls to helplines.</p>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function filterHelplines() {
+        const input = document.getElementById('helplineSearch');
+        const filter = input.value.toLowerCase();
+        const cards = document.getElementsByClassName('helpline-card');
+
+        for (let i = 0; i < cards.length; i++) {
+            const keywords = cards[i].getAttribute('data-keywords');
+            if (keywords.includes(filter)) {
+                cards[i].style.display = "";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+        
+        // Hide section titles if all cards in that section are hidden
+        // This is a simple implementation; for more complex needs, we might need grouping divs
+    }
+</script>
+{% endblock %}

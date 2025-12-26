@@ -1,0 +1,104 @@
+body.dark-theme {
+    /* Override Variables for Dark Mode - Professional Dark Slate */
+    --primary-color: #60a5fa; /* Blue 400 */
+    --secondary-color: #1e293b; /* Slate 800 - Card Backgrounds */
+    --accent-color: #3b82f6; /* Blue 500 */
+    --text-color: #f1f5f9; /* Slate 100 */
+    --placeholder-color: #64748b; /* Slate 500 */
+    --link-color: #60a5fa;
+    
+    --body-bg: #0f172a; /* Slate 900 - App Background */
+    
+    --background-gradient-start: #0f172a;
+    --background-gradient-end: #1e293b;
+
+    --box-shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+    --bot-message-bg: #1e293b;
+    --user-message-bg: var(--accent-color);
+}
+
+body.dark-theme .header {
+    background-color: var(--secondary-color);
+    border-bottom-color: #334155;
+}
+
+body.dark-theme .input-area {
+    background-color: var(--secondary-color);
+    border-top-color: #334155;
+}
+
+body.dark-theme #user-input {
+    background-color: #334155;
+    color: white;
+    border-color: #475569;
+}
+
+/* Login Page Dark Mode Overrides */
+body.dark-theme .login-container {
+    background-color: var(--secondary-color);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-theme .form-container,
+body.dark-theme .form-container form {
+    background-color: var(--secondary-color);
+}
+
+body.dark-theme .input-box {
+    background-color: #0f172a;
+    border-color: #334155;
+}
+
+body.dark-theme .input-box input {
+    color: white;
+}
+
+body.dark-theme .social-container a {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: white;
+}
+
+body.dark-theme .social-container a:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+body.dark-theme button.ghost {
+    border-color: white;
+    color: white;
+}
+
+body.dark-theme button.ghost:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Dashboard & Profile Dark Mode Overrides */
+body.dark-theme table {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    box-shadow: none;
+}
+
+body.dark-theme table th {
+    background-color: #0f172a;
+    color: var(--primary-color);
+}
+
+body.dark-theme table tbody tr {
+    border-bottom-color: #334155;
+}
+
+body.dark-theme table tbody tr:hover {
+    background-color: #334155;
+}
+
+body.dark-theme .stat-card,
+body.dark-theme .chart-container {
+    background-color: var(--secondary-color);
+    box-shadow: none;
+}
+
+body.dark-theme .stat-card h3 {
+    color: var(--placeholder-color);
+}

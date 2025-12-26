@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}AI Public Health Chatbot{% endblock %}
+
+{% block container_class %}chat-layout{% endblock %}
+
+{% block content %}
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <i class='bx bx-health'></i>
+            <h2>HealthBot</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active"><i class='bx bx-message-rounded-dots'></i> Chat</a>
+            <a href="{{ url_for('main.helpline') }}" class="nav-item"><i class='bx bx-phone-call'></i> Helplines</a>
+            <a href="{{ url_for('main.profile') }}" class="nav-item"><i class='bx bx-user'></i> Profile</a>
+            <a href="{{ url_for('main.about') }}" class="nav-item"><i class='bx bx-info-circle'></i> About</a>
+            <a href="{{ url_for('main.contact') }}" class="nav-item"><i class='bx bx-envelope'></i> Contact</a>
+            {% if current_user.role.name == 'owner' %}
+            <a href="{{ url_for('main.dashboard') }}" class="nav-item"><i class='bx bxs-dashboard'></i> Dashboard</a>
+            {% endif %}
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="avatar">{{ current_user.username[0] | upper }}</div>
+                <div class="user-details">
+                    <span class="username">{{ current_user.username }}</span>
+                    <span class="status">Online</span>
+                </div>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="logout-btn" title="Logout"><i class='bx bx-log-out'></i></a>
+        </div>
+    </aside>
+
+    <!-- Main Chat Interface -->
+    <main class="chat-main">
+        <header class="chat-header">
+            <div class="chat-title">
+                <h1>Public Health Assistant</h1>
+                <span class="subtitle">Always here to help</span>
+            </div>
+            <div class="header-actions">
+                <button id="theme-switcher" class="icon-btn"><i class='bx bx-moon'></i></button>
+            </div>
+        </header>
+
+        <!-- Emergency Warning Banner -->
+        <div class="emergency-banner">
+            <i class='bx bx-error'></i>
+            <span><strong>Medical Emergency?</strong> If you have severe symptoms like chest pain, difficulty breathing, or severe bleeding, call <strong>911</strong> or your local emergency number immediately.</span>
+        </div>
+
+        <div id="chat-box">
+            <div class="message bot-message">
+                Hello! I'm your AI Public Health Assistant. How can I help you today?
+            </div>
+        </div>
+
+        <div class="typing-indicator" style="display: none;">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="chat-controls">
+            <!-- Quick Replies -->
+            <div class="quick-replies">
+                <button class="chip" onclick="sendQuickReply('What are flu symptoms?')">Flu Symptoms</button>
+                <button class="chip" onclick="sendQuickReply('Find nearest clinic')">Find Clinic</button>
+                <button class="chip" onclick="sendQuickReply('Mental health resources')">Mental Health</button>
+                <button class="chip" onclick="sendQuickReply('Healthy diet tips')">Nutrition</button>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <button id="attach-btn" class="input-btn"><i class='bx bx-paperclip'></i></button>
+                <input type="text" id="user-input" placeholder="Type your health question here..." autocomplete="off">
+                <input type="file" id="image-input" accept="image/*" style="display: none;">
+                <button id="record-btn" class="input-btn"><i class='bx bxs-microphone'></i></button>
+                <button id="send-btn" class="send-btn"><i class='bx bxs-paper-plane'></i></button>
+            </div>
+        </div>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/recordrtc/RecordRTC.min.js"></script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    <script>
+        function sendQuickReply(text) {
+            const input = document.getElementById('user-input');
+            input.value = text;
+            document.getElementById('send-btn').click();
+        }
+    </script>
+{% endblock %}

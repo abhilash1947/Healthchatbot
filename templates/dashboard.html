@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1>Admin Dashboard</h1>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Interactions</h3>
+            <p>{{ total_interactions }}</p>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-container">
+            <h3>Feedback Summary</h3>
+            <canvas id="feedbackChart"></canvas>
+        </div>
+        <div class="chart-container">
+            <h3>Most Frequent Questions</h3>
+            <canvas id="frequentQuestionsChart"></canvas>
+        </div>
+    </div>
+    
+    <a href="{{ url_for('main.index') }}">Back to Chat</a>
+{% endblock %}
+
+{% block scripts %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Feedback Chart
+            const feedbackCtx = document.getElementById('feedbackChart').getContext('2d');
+            new Chart(feedbackCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Good', 'Bad'],
+                    datasets: [{
+                        label: 'Feedback',
+                        data: [{{ good_feedback }}, {{ bad_feedback }}],
+                        backgroundColor: [
+                            'rgba(75, 192, 192, 0.2)',
+                            'rgba(255, 99, 132, 0.2)'
+                        ],
+                        borderColor: [
+                            'rgba(75, 192, 192, 1)',
+                            'rgba(255, 99, 132, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                }
+            });
+
+            // Frequent Questions Chart
+            const frequentQuestionsCtx = document.getElementById('frequentQuestionsChart').getContext('2d');
+            const frequentQuestionsData = {{ frequent_questions|tojson }};
+            new Chart(frequentQuestionsCtx, {
+                type: 'bar',
+                data: {
+                    labels: frequentQuestionsData.map(q => q[0]),
+                    datasets: [{
+                        label: 'Frequency',
+                        data: frequentQuestionsData.map(q => q[1]),
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+{% endblock %}

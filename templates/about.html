@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}About Us{% endblock %}
+
+{% block container_class %}container about-page{% endblock %}
+
+{% block content %}
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs">
+        <a href="{{ url_for('main.index') }}">Home</a> <span class="separator">/</span> <span class="current">About</span>
+    </div>
+
+    <div class="about-header">
+        <h1>About Our Initiative</h1>
+        <p class="subtitle">Empowering communities with accessible, AI-driven public health information.</p>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="about-card">
+        <div class="card-content">
+            <div class="mission-text">
+                <h2><i class='bx bx-target-lock'></i> Our Mission</h2>
+                <p>
+                    In an era of information overload, finding accurate and timely health guidance can be overwhelming. 
+                    Our mission is to bridge the gap between complex medical knowledge and public accessibility. 
+                    We leverage advanced AI to provide immediate, reliable, and empathetic health support to everyone, 
+                    regardless of their location or background.
+                </p>
+            </div>
+            <div class="mission-stats">
+                <div class="stat-item">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Availability</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Confidential</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">AI</span>
+                    <span class="stat-label">Powered</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Features -->
+    <div class="features-section">
+        <h2>Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class='bx bx-bot'></i></div>
+                <h3>Smart Symptom Checking</h3>
+                <p>AI-driven analysis to help you understand potential health issues based on your symptoms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class='bx bx-shield-quarter'></i></div>
+                <h3>Privacy First</h3>
+                <p>Your conversations are private. We prioritize data security and anonymity above all.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class='bx bx-globe'></i></div>
+                <h3>Localized Resources</h3>
+                <p>Connecting you with local helplines, clinics, and emergency services in your area.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class='bx bx-brain'></i></div>
+                <h3>Mental Health Support</h3>
+                <p>Dedicated resources and empathetic responses for mental well-being and crisis management.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Sources & Trust -->
+    <div class="about-card">
+        <h2><i class='bx bx-data'></i> Trusted Information Sources</h2>
+        <p>Our AI is trained on data guidelines from reputable global and national health organizations to ensure accuracy.</p>
+        <div class="sources-logos">
+            <div class="source-item">
+                <i class='bx bxs-institution'></i>
+                <span>WHO</span>
+            </div>
+            <div class="source-item">
+                <i class='bx bxs-clinic'></i>
+                <span>CDC</span>
+            </div>
+            <div class="source-item">
+                <i class='bx bx-building-house'></i>
+                <span>NCDC (India)</span>
+            </div>
+            <div class="source-item">
+                <i class='bx bxs-heart'></i>
+                <span>Ministry of Health</span>
+            </div>
+        </div>
+        <div class="disclaimer-box">
+            <i class='bx bx-info-circle'></i>
+            <p><strong>Disclaimer:</strong> This chatbot provides health information for educational purposes only. It is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of your physician.</p>
+        </div>
+    </div>
+
+    <div class="profile-footer">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="{{ url_for('main.contact') }}">Contact Support</a>
+        <span>&copy; 2025 Public Health Bot</span>
+    </div>
+{% endblock %}
